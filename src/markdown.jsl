@@ -429,8 +429,23 @@ function markdown.renderDocument(text: string, options: Options?): Document
         local itemKind, item, itemIndent = listItem(lines[index])
         if itemKind ~= kind or itemIndent ~= indent then break end
 
-        table.insert(out, `<li>{inline(item :: string, given)}</li>\n`)
         index += 1
+
+        -- What follows up to a blank line or another block is the same item, wrapped; its
+        -- indentation is the source's alignment, not text.
+        local body = item :: string
+        if index <= count and leads[index] ~= Blank and not startsBlock(lines[index], leads[index]) then
+          local wrapped = { body }
+
+          while index <= count and leads[index] ~= Blank and not startsBlock(lines[index], leads[index]) do
+            table.insert(wrapped, (string.gsub(lines[index], '^%s+', '')))
+            index += 1
+          end
+
+          body = string.gsub(table.concat(wrapped, '\n'), '  \n', '<br>\n')
+        end
+
+        table.insert(out, `<li>{inline(body, given)}</li>\n`)
       end
 
       table.insert(out, `</{kind}>\n`)
