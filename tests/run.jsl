@@ -393,7 +393,7 @@ suite.describe('markdown', function()
   end)
 
   suite.it('reads a line that starts with a NUL byte as text, not as a blank one', function()
-    expect(markdown.render '\0 lead\nnext\n\n\0\n\n- item\n\0 after\n').toBe '<p>\0 lead\nnext</p>\n<p>\0</p>\n<ul>\n<li>item</li>\n</ul>\n<p>\0 after</p>\n'
+    expect(markdown.render '\0 lead\nnext\n\n\0\n\n- item\n\0 after\n').toBe '<p>\0 lead\nnext</p>\n<p>\0</p>\n<ul>\n<li>item\n\0 after</li>\n</ul>\n'
     expect(markdown.render '<div>\n\0 inside\n</div>\n').toBe '<div>\n\0 inside\n</div>\n'
     expect(markdown.render 'a | b\n--|--\n1 | 2\n\0 | 3\n').toBe '<table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr><tr><td>\0</td><td>3</td></tr></tbody></table>\n'
     expect(markdown.render ' \t\v\f\n\n').toBe ''
@@ -405,6 +405,20 @@ suite.describe('markdown', function()
     expect(markdown.renderDocument('plain\n\n> quoted\n', wrong).html).toBe '<p>plain</p>\n<blockquote>\n<p>quoted</p>\n</blockquote>\n'
     expect(function() markdown.inline('[a](b)', wrong) end).toThrow "attempt to index boolean with 'resolveLink'"
     expect(function() markdown.renderDocument('# a', wrong) end).toThrow "attempt to index boolean with 'insertAnchorLinks'"
+  end)
+
+  suite.it('keeps a wrapped line in its list item, indented or not', function()
+    expect(markdown.render '- **a** one\n  two\n- b\n').toBe '<ul>\n<li><strong>a</strong> one\ntwo</li>\n<li>b</li>\n</ul>\n'
+    expect(markdown.render '1. a\n   b\n   c\n2. d\ne\n').toBe '<ol>\n<li>a\nb\nc</li>\n<li>d\ne</li>\n</ol>\n'
+    expect(markdown.render '- a `b\n  c` d  \n  e\n').toBe '<ul>\n<li>a <code>b\nc</code> d<br>\ne</li>\n</ul>\n'
+    expect(markdown.render '- went from\n  32 to 3\n  -1 or *so*\n').toBe '<ul>\n<li>went from\n32 to 3\n-1 or <em>so</em></li>\n</ul>\n'
+  end)
+
+  suite.it('ends a list item at a blank line and at a block of another kind', function()
+    expect(markdown.render '- a\n  b\n\nc\n').toBe '<ul>\n<li>a\nb</li>\n</ul>\n<p>c</p>\n'
+    expect(markdown.render '- a\n  b\n# c\n').toBe '<ul>\n<li>a\nb</li>\n</ul>\n<h1 id="c">c</h1>\n'
+    expect(markdown.render '- a\n  b\n```\nc\n```\n').toBe '<ul>\n<li>a\nb</li>\n</ul>\n<pre><code>c\n</code></pre>\n'
+    expect(markdown.render '- a\n  b\n1. c\n').toBe '<ul>\n<li>a\nb</li>\n</ul>\n<ol>\n<li>c</li>\n</ol>\n'
   end)
 end)
 

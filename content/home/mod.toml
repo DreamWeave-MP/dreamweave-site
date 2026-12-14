@@ -18,3 +18,11 @@ jess = "org.dreamweave.site"
 version = "0.1.1"
 date = 2026-10-19
 summary = "First release published as a DreamWeave project."
+
+[[releases]]
+version = "0.1.2"
+date = 2026-12-14
+summary = "A wrapped list item stays one item."
+fixed = [
+  "A list item written over several lines was cut at the first line break, and the rest of it became a paragraph after the list. The lines that follow now belong to the item, up to a blank line or a block of another kind.",
+]

@@ -1,6 +1,6 @@
 # Written by `jess workspace sync`: what the members depend on beyond each other, pinned.
 # Change a member's dependencies and sync again rather than editing this.
-lock_version = 2
+lock_version = 3
 
 [[package]]
 id = "org.dreamweave.dream-archive"
@@ -28,6 +28,16 @@ source = "publisher"
 manifest = "https://dreamweave-mp.github.io/DreamWeave-Mod-Template/dreamweave/projects/74143198-50bf-434b-938e-816699a5d0a4.json"
 artifact_sha256 = "413c4ef2bf9ac05312fdc66e60685f172bf491b17d4fd11d8d49bbdd66fc4a08"
 dependencies = ["org.dreamweave.magick", "org.dreamweave.site", "org.dreamweave.theme", "org.dreamweave.vfs"]
+
+[[package]]
+id = "org.dreamweave.site"
+version = "0.1.1"
+digest = "d2d4af2903e741bf046ead35361609644c4272c588668988327937a5cdd1d071"
+source = "publisher"
+manifest = "https://dreamweave-mp.github.io/dreamweave-site/dreamweave/projects/0d00eb81-e2ac-4e51-a4ae-718241adc828.json"
+artifact_sha256 = "b922b403f8ed33384f861df12a52d7a8a4afdd4b1d6494ce0992bce97f5da412"
+tool = true
+dependencies = []
 
 [[package]]
 id = "org.dreamweave.theme"
