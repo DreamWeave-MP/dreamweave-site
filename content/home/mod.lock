@@ -1,5 +1,5 @@
 {
-  "schema_version": "3",
+  "schema_version": "4",
   "document": "lock",
   "project": "0d00eb81-e2ac-4e51-a4ae-718241adc828",
   "note": "Written by CI when a release tag is pushed: what each published release's archive contains. Do not edit.",
@@ -21,6 +21,47 @@
             "package": "org.dreamweave.site",
             "jess_api": "1",
             "content_digest": "d2d4af2903e741bf046ead35361609644c4272c588668988327937a5cdd1d071",
+            "dependencies": {}
+          }
+        }
+      ],
+      "runtimes": {},
+      "platforms": [],
+      "provides": [],
+      "relationships": [],
+      "components": [
+        {
+          "id": "main",
+          "name": "DreamWeave Site",
+          "path": ".",
+          "required": true,
+          "default": true,
+          "requires": [],
+          "conflicts": [],
+          "suggested_with": []
+        }
+      ],
+      "groups": [],
+      "extensions": {},
+      "critical_extensions": []
+    },
+    {
+      "version": "0.1.2",
+      "locked_from": "c0b0c7e77ada67f01e2e0b48282ccaeac9778ea8",
+      "artifacts": [
+        {
+          "id": "jpk",
+          "format": "jpk",
+          "filename": "org.dreamweave.site-0.1.2.jpk",
+          "media_type": "application/vnd.jess.jpk",
+          "size": 115895,
+          "digests": {
+            "sha256": "3f9903c5336266e8ab578487c62af3f88ac93261c50ffe063eee85fcfbcddea9"
+          },
+          "jess": {
+            "package": "org.dreamweave.site",
+            "jess_api": "1",
+            "content_digest": "b1fe01983c91e9e160c307f55daa138bf103f1e639184ec615b6c1d2a39b7ab6",
             "dependencies": {}
           }
         }
